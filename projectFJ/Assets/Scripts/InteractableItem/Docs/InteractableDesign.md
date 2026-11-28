@@ -18,7 +18,7 @@
 > [../../Pool/PoolDesign.md](../../Pool/PoolDesign.md)（对象池契约、预热标定、EDF 预算分配）、
 > [../../playercontroller/player-controller-design.md](../../playercontroller/player-controller-design.md)（角色状态机与交互走廊）、
 > [../../playercontroller/code-conventions.md](../../playercontroller/code-conventions.md)（代码规范）。
-> 需求来源：根 `game-design.md` §3.5 交互实体系统、根 `project-schedule.md`（推拉交互）。
+> 需求来源：根 `game-design.docx` 的交互规则与根 `game-technical-design.md` 的工程约束。
 
 当前目录按职责分层：
 
@@ -881,7 +881,7 @@ grayBrightness = Lerp(temporaryEmptyBrightnessScale, 1, decay)
 - **防御建筑的具体玩法**（购买 / 升级 / 拆除的界面与数值）：本模块只提供"重叠 → 按键 → 结算"的通路。
 - **异步拾取表现**（飞向玩家、拖尾、音效）：掉落物当前是"投递完立刻转 `Consumed`"（同帧走完 `Ready → Working → Consumed`）；
   要做表现就让 `Working` 跨几帧，相位与回收判据都不用改。
-- **交互物的推拉玩法**（`project-schedule.md` 的"推拉交互"）：依赖玩家侧姿态与状态，另行设计。
+- **交互物的推拉玩法**：依赖玩家侧姿态与状态，当前交付版不做。
 
 ### 14.2 为联机保留的三条缝
 

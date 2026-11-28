@@ -1,5 +1,9 @@
 # benchmark · 怪物单位性能基准
 
+> **最终实机性能口径（2026-11-28）**：Windows x64 发布包，AMD Ryzen 7 9700X + NVIDIA GeForce RTX 5070 Ti，2K 分辨率；稳定运行时 CPU 帧时间约 **5 ms**，GPU 帧时间约 **2.5 ms**。
+>
+> 本目录其余数据是用于拆成本和验证绘制链路的模块级历史基准，不与最终整帧口径混用。
+
 ## 这里有什么
 
 | 路径 | 性质 |
@@ -45,7 +49,7 @@
 * 怪物绘制组件（`MonsterGpuStatic` / `MonsterGpuRenderer`）的正常信息日志默认关闭，
   需要时在各自 Inspector 打开 `Verbose Log`；告警和错误仍始终输出。
 
-### ③ 的读数（2026-10-14 示例，Editor / 1920×1080 / 5070 Ti / 500 个单位）
+### ③ 的模块级历史读数（2026-10-14，Editor / 1920×1080 / 5070 Ti / 500 个单位）
 
 | | 0 档底座（`compareWithFloor`） | 500 档 | 差值 |
 |---|---|---|---|
@@ -66,8 +70,7 @@
 
 ### ③ 三档压力对比（2026-10-19 实测，`cullFrustumMargin = 0`）
 
-> 当前场景已改为 `cullFrustumMargin = 5m`；下面这组数据是加 margin 前的基线，后续要比较 margin
-> 开销时应在同一份场景、同一分辨率下重跑。
+> 下面这组数据是 `cullFrustumMargin = 5m` 之前的模块级历史基线，用于对比三档压力与成本归因。
 
 | 场景 | 帧时间 | `GfxWait` | CPU≈帧时间−`GfxWait` | DrawCalls | 相对 0 档 GPU 增量下界 | 像素差 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -86,7 +89,7 @@
 
 ## 怎么读
 
-* **Editor 下只看斜率与差分，不看绝对值** —— PlayerLoop 含编辑器自身开销；上线前要在 Player 里复核。
+* **Editor 下只看斜率与差分，不看绝对值** —— PlayerLoop 含编辑器自身开销；最终 Player 验收结果以上方实机口径为准。
 * 渲染计数走 `UnityEditor.UnityStats`（ProfilerRecorder 在 URP 下拿不到 Batches / SetPass Calls）。
 * ⚠ **`UnityStats` 只数 DrawCalls，不数 Triangles / Vertices**（间接绘制）。所以判"③ 画没画"看
   **可见数回读 + 像素自证**，不要看 Triangles；要数 draw call 用 Frame Debugger / Profiler 的 Rendering 模块。

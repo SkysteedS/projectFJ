@@ -47,7 +47,7 @@ CurrentPath（AI 唯一输出）
 - `FlowFieldService` 提供 `TryGetDirectNext`、`TryGetEdgeIngressNext`、目标信息与场版本；
   正式逐单位消费应反复读取单步 `NextCell`，不能对每只怪每帧调用完整路径构建接口。
 - `SpatialHashManager` 在 `EnemyManager` 之后按 order 1100 重建。导航避障读取空间哈希时，
-  邻居位置是上一帧快照；在 240 FPS 目标下先接受这一帧延迟。
+  邻居位置是上一帧快照；最终实机验收已接受这一帧延迟。
 
 当前代码：
 

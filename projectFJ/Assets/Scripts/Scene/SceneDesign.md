@@ -4,7 +4,7 @@
 > **交付范围（2026-10-31 结项）**：实现每个目标/边缘带独立的 Direct、Source 与 EdgeIngress 场、导航消费、
 > 单位贴地、Burst ORCA 与尸体坡道集成；运行时动态障碍层不做。
 > 定位：本模块交付「可玩空间 + 导航数据 + 性能展示舞台」，是怪物、防御物、交互物、UI 各模块的场景侧数据来源。
-> 相关：**分层高度场 + 邻接表定稿** → [SceneLayeredHeightfieldDesign.md](Heightfield/SceneLayeredHeightfieldDesign.md)；**流场与增量更新设计** → [FlowFieldDesign.md](Navigation/FlowFieldDesign.md)；**尸体滚落与表现层**（活文档）→ [SceneCorpseRollDesign.md](SceneCorpseRollDesign.md)；**尸体坡道全局收敛证明与策略** → [CorpseRampGlobalConvergenceDesign.md](CorpseRampGlobalConvergenceDesign.md)；[game-design.md](../../../../game-design.md) §3.8 性能优化系统、[AGENTS.md](../../../../AGENTS.md)、[project-schedule.md](../../../../project-schedule.md)。
+> 相关：**分层高度场 + 邻接表定稿** → [SceneLayeredHeightfieldDesign.md](Heightfield/SceneLayeredHeightfieldDesign.md)；**流场与增量更新设计** → [FlowFieldDesign.md](Navigation/FlowFieldDesign.md)；**尸体滚落与表现层**（活文档）→ [SceneCorpseRollDesign.md](SceneCorpseRollDesign.md)；**尸体坡道全局收敛证明与策略** → [CorpseRampGlobalConvergenceDesign.md](CorpseRampGlobalConvergenceDesign.md)；具体玩法见 [game-design.docx](../../../../game-design.docx)，技术方案见 [game-technical-design.md](../../../../game-technical-design.md)。
 > 体例参考：[PoolDesign.md](../Pool/PoolDesign.md)（职责边界 / 现状对照 / 待决事项）。
 
 ---

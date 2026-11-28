@@ -52,7 +52,6 @@ progress-abstract/*
 # ---------- Repository workspace materials (keep only the runnable Unity project) ----------
 /AGENTS.md
 /README.md
-/project-schedule.md
 /git-hooks/
 /output/
 /progress-abstract/

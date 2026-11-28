@@ -87,7 +87,7 @@ BoundaryCount
 - 快照包含 `UnitId`、`ProxySlotIndex`、位置、速度、身高、半径；
 - `SpatialHashManager` 在 `EnemyManager` 之后更新，因此导航读到上一帧邻居快照。
 
-一帧延迟按 240 FPS 目标可接受；设计不得把读取到的槽位跨帧保存。需要代理时使用
+一帧延迟在最终实机表现中可接受；设计不得把读取到的槽位跨帧保存。需要代理时使用
 `UnitId + ProxySlotIndex` 当帧校验。
 
 ### 3.2 Burst 专用只读视图
