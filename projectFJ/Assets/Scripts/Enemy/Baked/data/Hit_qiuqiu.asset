@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 197c4d92a3db4dbca4c48c138823075b, type: 3}
+  m_Name: Hit_qiuqiu
+  m_EditorClassIdentifier: 
+  sourcePrefab: qiuqiu
+  sourceController: Monster
+  stateName: Locomotion
+  blendParameter: velocity
+  recordedPose: Transform
+  controlFps: 240
+  fps: 50
+  windowSeconds: 0.4
+  riseFraction: 0.125
+  peakW: 1
+  impulseSpeed: 30
+  impulseMass: 1
+  alongBone: 1
+  dirElevationDeg: 30
+  pinnedBoneSlot: 0
+  pinnedBoneName: Hips
+  dirCount: 8
+  hitBoneCount: 4
+  trackCount: 32
+  phaseCount: 16
+  tauCount: 20
+  rigidBoneCount: 12
+  totalElements: 3932160
+  velocities:
+  - 0
+  - 0.06451613
+  - 0.12903225
+  - 0.19354838
+  - 0.2580645
+  - 0.32258064
+  - 0.38709676
+  - 0.4516129
+  - 0.516129
+  - 0.58064514
+  - 0.6451613
+  - 0.7096774
+  - 0.7741935
+  - 0.83870965
+  - 0.9032258
+  - 0.9677419
+  - 1.032258
+  - 1.0967742
+  - 1.1612903
+  - 1.2258065
+  - 1.2903225
+  - 1.3548387
+  - 1.4193548
+  - 1.483871
+  - 1.548387
+  - 1.6129032
+  - 1.6774193
+  - 1.7419355
+  - 1.8064516
+  - 1.8709677
+  - 1.9354838
+  - 2
+  trackLength:
+  - 2.166667
+  - 2.122581
+  - 2.0784948
+  - 2.0344088
+  - 1.9903228
+  - 1.9462368
+  - 1.9021508
+  - 1.8580647
+  - 1.8139788
+  - 1.7698928
+  - 1.7258067
+  - 1.6817207
+  - 1.6376346
+  - 1.5935487
+  - 1.5494626
+  - 1.5053765
+  - 1.4612906
+  - 1.4172045
+  - 1.3731184
+  - 1.3290324
+  - 1.2849464
+  - 1.2408605
+  - 1.1967744
+  - 1.1526883
+  - 1.1086023
+  - 1.0645162
+  - 1.0204302
+  - 0.97634417
+  - 0.9322582
+  - 0.88817215
+  - 0.8440861
+  - 0.8000001
+  directionsDeg:
+  - 0
+  - 45
+  - 90
+  - 135
+  - 180
+  - 225
+  - 270
+  - 315
+  hitBoneNames:
+  - Head
+  - Chest
+  - LeftUpperArm
+  - RightUpperArm
+  hitBoneSlots: 0a000000080000000d0000000e000000
+  rigidBoneNames:
+  - Hips
+  - Spine
+  - LeftUpperLeg
+  - RightUpperLeg
+  - Chest
+  - LeftLowerLeg
+  - RightLowerLeg
+  - Head
+  - LeftUpperArm
+  - RightUpperArm
+  - LeftLowerArm
+  - RightLowerArm
+  rigidBoneSlots: 000000000700000001000000020000000800000003000000040000000a0000000d0000000e0000000f00000010000000
+  dataFile: {fileID: 4900000, guid: c8c43454710bd0d47b5bcce9416397f5, type: 3}

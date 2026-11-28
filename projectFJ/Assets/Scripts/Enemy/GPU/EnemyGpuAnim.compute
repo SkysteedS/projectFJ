@@ -1,0 +1,188 @@
+// B 档（GPU 池）的姿态合成 + 剔除 —— 全在这一个 compute 里。三个 kernel 每帧按序派发：
+//
+//   CullCompact    趟①  线程 = 一条状态记录：包围球 × 视锥 → 原子取号写可见列表（**不碰骨骼**）
+//   BuildDrawArgs  收尾 线程 = 1：把可见数写进间接绘制参数的 instanceCount
+//   PoseSkin       趟②  线程 = 一个可见项：**单线程内完成该单位全部骨**（根→叶，无需跨线程同步）
+//
+// 口径来源（改一边就要改另一边；契约都在文档里，参考实现的临时脚本已按约定移除）：
+//   移动表采样    → LocomotionBakeAsset.Sample（契约：Baked/动画侧烘焙-设计文档.md §7）
+//   受击表四轴插值 → HitBakeAsset.SampleLerp（τ→相位→档→方位；方位/相位环形、档/τ 钳制）
+//   最后一层混合  → RagdollBlend.MixBone 的**无滤波**分支：Slerp(animWorld, physWorld, w)
+//   层级传播      → "两遍写"：只覆盖参与链，子树按"父骨新变换 × 动画本地关系"重算
+
+#pragma kernel CullCompact
+#pragma kernel BuildDrawArgs
+#pragma kernel PoseSkin
+
+// ───────────────────────── 静态表（启动期上传，运行期只读）─────────────────────────
+StructuredBuffer<float4x4> _Bindpose;
+
+// ───────────────────────── 每帧输入 / 产物 ─────────────────────────
+RWStructuredBuffer<uint>     _Visible;        // 可见列表（存记录下标）
+RWStructuredBuffer<uint>     _VisibleCount;   // [1]
+RWStructuredBuffer<uint>     _DrawArgs;       // [5] 间接绘制参数（只有 [1] 每帧变）
+RWStructuredBuffer<float4x4> _SkinMatrices;   // 出口：蒙皮矩阵 = 最终世界矩阵 × bindpose
+
+// ───────────────────────── 常量 ─────────────────────────
+uint  _Capacity;
+float4 _Frustum[6];           // xyz = 法线（朝外）, w = 距离
+float4 _BoundsCenterRadius;   // xyz = 包围球中心（模型本地系）, w = 半径
+float _CullMargin;            // 视锥外扩（米）：主渲染与阴影共用的保守范围
+
+// ───────────────────────── 小工具 ─────────────────────────
+
+#include "EnemyPoseSampling.hlsl"
+
+// ───────────────────────── 趟①：剔除 + 紧凑 ─────────────────────────
+
+[numthreads(64, 1, 1)]
+void CullCompact(uint3 id : SV_DispatchThreadID)
+{
+    uint index = id.x;
+    if (index >= _StateCount) return;
+
+    float4 posVel = _States[index * 4u + 0u];
+    float4 rootQ  = _States[index * 4u + 1u];
+    float radius  = _BoundsCenterRadius.w;
+
+    // 包围球中心随模型根旋转（中心在模型本地系里，一半高度左右）
+    float3 center = posVel.xyz + RotateByQuat(rootQ, _BoundsCenterRadius.xyz);
+
+    bool visible = true;
+    for (uint i = 0; i < 6u; i++)
+    {
+        if (dot(_Frustum[i].xyz, center) + _Frustum[i].w < -(radius + _CullMargin))
+        {
+            visible = false;
+            break;
+        }
+    }
+    if (!visible) return;
+
+    uint slot;
+    InterlockedAdd(_VisibleCount[0], 1u, slot);
+    if (slot < _Capacity) _Visible[slot] = index;      // 超出容量就丢弃（不会越界写）
+}
+
+// ───────────────────────── 收尾：写间接绘制参数 ─────────────────────────
+
+[numthreads(1, 1, 1)]
+void BuildDrawArgs(uint3 id : SV_DispatchThreadID)
+{
+    _DrawArgs[1] = min(_VisibleCount[0], _Capacity);   // instanceCount
+}
+
+// ───────────────────────── 趟②：姿态 + 骨骼矩阵 ─────────────────────────
+
+[numthreads(1, 1, 1)]
+void PoseSkin(uint3 id : SV_DispatchThreadID)
+{
+    uint slot = id.x;
+    uint visible = min(_VisibleCount[0], _Capacity);
+    if (slot >= visible) return;
+
+    uint index = _Visible[slot];
+    if (index >= _StateCount) return;
+
+    float4 posVel = _States[index * 4u + 0u];
+    float4 rootQ  = _States[index * 4u + 1u];
+    float4 a      = _States[index * 4u + 2u];
+    float4 c      = _States[index * 4u + 3u];
+
+    float3 rootPos = posVel.xyz;
+    float phase = a.x;
+    float hitPhase = a.y;
+    float tau = a.z;
+    float w = a.w;
+    int hitSlot = (int)c.x;
+    float azimuth = c.y;
+
+    // 受击骨槽位 → 受击表下标（下半身/非法槽位 ⇒ 退化回纯动画）
+    int hitIndex = ResolveHitIndex(hitSlot, w);
+    if (hitIndex < 0) w = 0.0;
+
+    float trackPos = TrackPosOf(posVel.w);
+    uint lt0 = (uint)floor(trackPos);
+    uint lt1 = min(lt0 + 1u, _TrackCount - 1u);
+    float ltw = trackPos - (float)lt0;
+
+    float dirF    = azimuth / 45.0;                                       // 8 方位 × 45°（环形）
+    float trackF  = (_TrackCount > 1u)                                     // 两张表的档轴都按"归一化位置"对齐
+                  ? (trackPos / (float)(_TrackCount - 1u)) * (float)(_HitTrackCount - 1)
+                  : 0.0;
+    float phaseF  = hitPhase * (float)_HitPhaseCount;                     // 环形
+    float tauF    = tau * _HitFps - 1.0;                                  // 表里没有 τ=0 点
+    uint hitMask  = (hitIndex >= 0) ? _HitMask[hitIndex] : 0u;
+
+    uint base = slot * _BoneCount;
+
+    // ── Loop A（根→叶）：动画世界矩阵 → 动画本地矩阵 ──
+    // 表里存的是"相对模型根的绝对 TRS" ⇒ 世界矩阵 = root ⊗ 表项；
+    // 本地矩阵 = 父级动画世界矩阵的逆 × 本骨动画世界矩阵（子树传播要用它）。
+    // 动画世界矩阵先写进 _FinalWorld，Loop B 再就地覆盖成"最终世界矩阵"：
+    // Loop B 也是根→叶，所以轮到子骨时父级格里已经是**最终**矩阵（正是子树传播要的），
+    // 而子骨自己那一格这时还是**动画**矩阵（正是覆盖混合要的）。
+    for (uint k = 0; k < _BoneCount; k++)
+    {
+        uint bone = (uint)_BoneOrder[k];
+
+        float3 localPos;
+        float4 localRot;
+        SampleTwoTracks(lt0, lt1, ltw, phase, bone, localPos, localRot);
+
+        float4x4 animWorld = MatrixOf(rootPos + RotateByQuat(rootQ, localPos), QuatMul(rootQ, localRot));
+        _FinalWorld[base + bone] = animWorld;
+
+        int parent = _BoneParent[bone];
+        _AnimLocal[base + bone] = (parent >= 0)
+            ? mul(InverseRigid(_FinalWorld[base + (uint)parent]), animWorld)
+            : animWorld;
+    }
+
+    // ── Loop B（根→叶）：覆盖参与链 + 子树跟随 ──
+    // 参与链：Slerp(动画世界旋转, 物理世界旋转, w)、**位置一概不碰**；
+    // 参与链**下面**的骨（毛边 / 手指 / 裙 / 耳）：按"父骨新变换 × 动画本地关系"重算，位置与旋转一起跟；
+    // 其余骨：保持动画（与文档契约里的"两遍写"逐字同构）。
+    for (uint k2 = 0; k2 < _BoneCount; k2++)
+    {
+        uint bone = (uint)_BoneOrder[k2];
+        int parent = _BoneParent[bone];
+        float4x4 animWorld = _FinalWorld[base + bone];        // 此刻仍是动画世界矩阵
+        float4x4 finalWorld;
+
+        int rigid = _BoneRigid[bone];
+        bool covered = (rigid >= 0) && (((hitMask >> (uint)rigid) & 1u) != 0u);
+
+        if (covered)
+        {
+            // 覆盖：位置用动画世界位置，旋转朝物理世界旋转 slerp（物理姿态在表里是"相对模型根"）
+            float3 aPos;
+            float4 aRot;
+            SampleTwoTracks(lt0, lt1, ltw, phase, bone, aPos, aRot);
+            float4 physWorld = QuatMul(rootQ, HitSample((uint)hitIndex, dirF, trackF, phaseF, tauF, (uint)rigid));
+            float4 animWorldRot = QuatMul(rootQ, aRot);
+            finalWorld = MatrixOf(PositionOf(animWorld), QSlerp(animWorldRot, physWorld, w));   // 位置取自动画世界矩阵
+        }
+        else
+        {
+            // 没被覆盖：看它上面有没有被覆盖的祖先（有就要跟着走；没有就保持动画）
+            // ⚠ 往上走必须**带上深度上限**：层级一旦不收敛（例如父级下标错成指向自己），
+            //   无界循环会把 GPU 挂住 ⇒ Windows 判定超时（TDR）⇒ 编辑器直接崩。
+            //   CPU 侧启动期已有层级自检（MonsterGpuStatic.ValidateHierarchy），这里再加一道保险。
+            bool underCovered = false;
+            int guard = 0;
+            for (int p = parent; p >= 0 && guard < 64; p = _BoneParent[p], guard++)
+            {
+                int pr = _BoneRigid[p];
+                if (pr >= 0 && (((hitMask >> (uint)pr) & 1u) != 0u)) { underCovered = true; break; }
+            }
+
+            finalWorld = underCovered
+                ? mul(_FinalWorld[base + (uint)parent], _AnimLocal[base + bone])   // 父级已是最终矩阵
+                : animWorld;
+        }
+
+        _FinalWorld[base + bone] = finalWorld;                                 // 就地覆盖成最终矩阵
+        _SkinMatrices[base + bone] = mul(finalWorld, _Bindpose[bone]);         // 蒙皮矩阵
+    }
+}

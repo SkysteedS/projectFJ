@@ -1,0 +1,89 @@
+// 尸体 Dying 档：每线程处理一具尸体，按根→叶循环 99 骨。
+// 输入：PrepareStart/CPU 快照得到的 Hips-local C0 + 姿态资产 [pose][bone] TRS。
+// 输出：给 ToonGpuSkin 顶点阶段使用的 world 蒙皮矩阵（已经乘过 hipsWorld/bindpose）。
+//
+// 混合必须在“父级相对 TRS”上做，再按 _BoneOrder 根→叶重新传播。
+// 不能把 99 根骨各自独立地在 Hips-space 插值：毛球/毛边/手指/裙摆这类子骨
+// 会与父骨（尤其 Head）在中间帧分离。这与 EnemyGpuAnim 的两遍写规则一致。
+
+#pragma kernel Blend
+
+StructuredBuffer<float4x4> _StartLocal;       // [dyingSlot][bone]
+StructuredBuffer<float4x4> _HipsWorld;       // [dyingSlot]
+StructuredBuffer<float4x4> _Bindpose;         // [bone]
+StructuredBuffer<float3>   _PosePositions;    // [pose][bone]
+StructuredBuffer<float4>   _PoseRotations;    // [pose][bone] xyzw
+StructuredBuffer<int>      _BoneParent;       // [bone]
+StructuredBuffer<int>      _BoneOrder;        // 根→叶
+StructuredBuffer<uint>     _PoseIds;          // [dyingSlot]
+StructuredBuffer<float>    _BlendD;           // [dyingSlot]
+StructuredBuffer<uint>     _DyingSlots;       // [drawInstance] -> visible dyingSlot
+StructuredBuffer<uint>     _DyingVisibleCount; // [1]
+RWStructuredBuffer<float4x4> _BlendWorld;     // [dyingSlot][bone] 临时 Hips-space 结果
+RWStructuredBuffer<float4x4> _DyingSkinMatrices; // [drawInstance][bone]
+
+uint _DyingCount;
+uint _BoneCount;
+
+#include "../GPU/BoneMath.hlsl"
+
+[numthreads(1, 1, 1)]
+void Blend(uint3 id : SV_DispatchThreadID)
+{
+    uint draw = id.x;
+    uint visible = min(_DyingVisibleCount[0], _DyingCount);
+    if (draw >= visible || _BoneCount == 0u) return;
+
+    uint slot = _DyingSlots[draw];
+    uint pose = _PoseIds[slot];
+    float d = saturate(_BlendD[slot]);
+    uint startBase = slot * _BoneCount;
+    uint poseBase = pose * _BoneCount;
+    uint outBase = draw * _BoneCount;
+    float4x4 hips = _HipsWorld[slot];
+
+    for (uint k = 0u; k < _BoneCount; k++)
+    {
+        uint bone = (uint)_BoneOrder[k];
+        int parent = _BoneParent[bone];
+
+        float4x4 start = _StartLocal[startBase + bone];
+        float4x4 target = MatrixOf(
+            _PosePositions[poseBase + bone],
+            _PoseRotations[poseBase + bone]);
+
+        // 两端都换成“相对父骨”的 TRS，再混合；根骨本身就是相对 Hips。
+        // targetRelative 必须用 Pose 的父级，不能拿已经混合到一半的父级反推
+        // （否则会复现 Ragdoll 文档里那类“逐节衰减”的错法）。
+        float4x4 startRelative = start;
+        float4x4 targetRelative = target;
+        if (parent >= 0)
+        {
+            startRelative = mul(
+                InverseRigid(_StartLocal[startBase + (uint)parent]),
+                start);
+            float4x4 targetParent = MatrixOf(
+                _PosePositions[poseBase + (uint)parent],
+                _PoseRotations[poseBase + (uint)parent]);
+            targetRelative = mul(InverseRigid(targetParent), target);
+        }
+
+        float3 localPos = lerp(
+            PositionOf(startRelative),
+            PositionOf(targetRelative),
+            d);
+        float4 localRot = QSlerp(
+            QuatFromRigid(startRelative),
+            QuatFromRigid(targetRelative),
+            d);
+        float4x4 localBone = MatrixOf(localPos, localRot);
+
+        // 父骨已经在上一轮写成混合后的 Hips-space 姿态。
+        float4x4 blendedHips = parent >= 0
+            ? mul(_BlendWorld[startBase + (uint)parent], localBone)
+            : localBone;
+        _BlendWorld[startBase + bone] = blendedHips;
+
+        _DyingSkinMatrices[outBase + bone] = mul(hips, mul(blendedHips, _Bindpose[bone]));
+    }
+}

@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2b7f6d3c1e4b7f9a6d2c8e5f1b3a70, type: 3}
+  m_Name: CorpsePose_qiuqiu
+  m_EditorClassIdentifier: 
+  sourcePrefab: qiuqiu
+  boneCount: 99
+  poseCount: 8
+  totalElements: 792
+  hipsBoneIndex: 0
+  hipsBoneName: Hips
+  boneNames:
+  - Hips
+  - Spine
+  - Chest
+  - Neck
+  - Head
+  - Bip_HeadNub
+  - Maoqiu_03
+  - Maoqiu_05
+  - Maoqiu_07
+  - Maoqiu_08
+  - Maoqiu_10
+  - Maoqiu_01
+  - ErduoR_01
+  - ErduoR_02
+  - ErduoL_01
+  - ErduoL_02
+  - Maoqiu_02
+  - Right shoulder
+  - Right arm
+  - zArmTwist_R
+  - Right elbow
+  - zHandTwist_R
+  - Right wrist
+  - Thumb0_R
+  - Thumb1_R
+  - Thumb2_R
+  - LittleFinger1_R
+  - LittleFinger2_R
+  - LittleFinger3_R
+  - RingFinger1_R
+  - RingFinger2_R
+  - RingFinger3_R
+  - MiddleFinger1_R
+  - MiddleFinger2_R
+  - MiddleFinger3_R
+  - IndexFinger1_R
+  - IndexFinger2_R
+  - IndexFinger3_R
+  - Left shoulder
+  - Left arm
+  - zArmTwist_L
+  - Left elbow
+  - zHandTwist_L
+  - Left wrist
+  - Thumb0_L
+  - Thumb1_L
+  - Thumb2_L
+  - LittleFinger1_L
+  - LittleFinger2_L
+  - LittleFinger3_L
+  - RingFinger1_L
+  - RingFinger2_L
+  - RingFinger3_L
+  - MiddleFinger1_L
+  - MiddleFinger2_L
+  - MiddleFinger3_L
+  - IndexFinger1_L
+  - IndexFinger2_L
+  - IndexFinger3_L
+  - Right leg
+  - Right knee
+  - Right ankle
+  - Right toe
+  - Left leg
+  - Left knee
+  - Left ankle
+  - Left toe
+  - "\u88D9_0_0"
+  - "\u88D9_1_0"
+  - "\u88D9_2_0"
+  - "\u88D9_3_0"
+  - "\u88D9_5_0"
+  - "\u88D9_0_1"
+  - "\u88D9_1_1"
+  - "\u88D9_2_1"
+  - "\u88D9_3_1"
+  - "\u88D9_4_1"
+  - "\u88D9_5_1"
+  - "\u88D9_0_2"
+  - "\u88D9_1_2"
+  - "\u88D9_2_2"
+  - "\u88D9_4_2"
+  - "\u88D9_5_2"
+  - "\u88D9_0_3"
+  - "\u88D9_1_3"
+  - "\u88D9_2_3"
+  - "\u88D9_4_3"
+  - "\u88D9_5_3"
+  - "\u88D9_0_4"
+  - "\u88D9_1_4"
+  - "\u88D9_2_4"
+  - "\u88D9_3_4"
+  - "\u88D9_4_4"
+  - "\u88D9_5_4"
+  - "\u88D9_0_5"
+  - "\u88D9_1_5"
+  - "\u88D9_2_5"
+  - "\u88D9_3_5"
+  - "\u88D9_5_5"
+  poseNames:
+  - "\u524D\u5C48\u62B1\u819D\uFF08\u7D27\uFF09"
+  - "\u524D\u5C48\u62B1\u819D\uFF08\u677E/\u4EA4\u53C9\u624B\uFF09"
+  - "\u5DE6\u4FA7\u6298"
+  - "\u53F3\u4FA7\u6298"
+  - "\u540E\u6298 C \u5F62"
+  - "\u626D\u8F6C\u6298\u53E0"
+  - "\u4FA7\u5367\u5355\u817F\u6536"
+  - "\u4FEF\u5367\u6536\u62E2"
+  archetypes: 0000000001000000020000000300000004000000050000000600000007000000
+  seeds: 9a2835019b2835019c2835019d2835019e2835019f283501a0283501a1283501
+  rollRadii:
+  - 0.5668851
+  - 0.55324405
+  - 0.59126043
+  - 0.70063204
+  - 0.6289438
+  - 0.6576996
+  - 0.58970076
+  - 0.5713174
+  centerOffsets:
+  - {x: 0.06663969, y: -0.099264205, z: 0.2255364}
+  - {x: 0.01999414, y: 0.039847612, z: 0.2232829}
+  - {x: -0.03994347, y: 0.024622738, z: 0.18791376}
+  - {x: -0.16505611, y: 0.0023968816, z: 0.21943735}
+  - {x: -0.20356216, y: -0.025690198, z: 0.17219245}
+  - {x: 0.093698114, y: -0.06515455, z: 0.06610734}
+  - {x: -0.037772506, y: 0.0438022, z: 0.21362494}
+  - {x: 0.056391865, y: -0.10803008, z: 0.1812225}
+  boundsSize:
+  - {x: 0.73633176, y: 0.8931777, z: 0.7893505}
+  - {x: 0.4694503, y: 0.9629578, z: 0.67307436}
+  - {x: 0.74208605, y: 1.067897, z: 0.7934742}
+  - {x: 0.9828987, y: 1.192495, z: 0.6653832}
+  - {x: 0.7092229, y: 0.9931608, z: 0.87129915}
+  - {x: 0.5679608, y: 1.0269959, z: 0.996971}
+  - {x: 0.5998166, y: 1.1512803, z: 0.6537584}
+  - {x: 0.5222648, y: 0.94401, z: 0.863835}
+  boundsCenter:
+  - {x: 0.06663969, y: 0.59211403, z: 0.12825185}
+  - {x: 0.01999414, y: 0.73122585, z: 0.12599835}
+  - {x: -0.03994347, y: 0.716001, z: 0.090629205}
+  - {x: -0.16505611, y: 0.6937751, z: 0.12215279}
+  - {x: -0.20356216, y: 0.66568804, z: 0.0749079}
+  - {x: 0.093698114, y: 0.6262237, z: -0.031177208}
+  - {x: -0.037772506, y: 0.73518044, z: 0.116340384}
+  - {x: 0.056391865, y: 0.58334816, z: 0.08393794}
+  lowestY:
+  - -0.44658887
+  - -0.48147887
+  - -0.5339485
+  - -0.59624743
+  - -0.49658042
+  - -0.51349795
+  - -0.5756402
+  - -0.47200504
+  editedManually: 0101010001010101
+  dataFile: {fileID: 4900000, guid: c8593f1f57f9c0c4286cbfeef217528b, type: 3}

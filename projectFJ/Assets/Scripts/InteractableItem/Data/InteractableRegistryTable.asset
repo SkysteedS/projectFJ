@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d98d53b51b74d8e86f69dc114b4c650, type: 3}
+  m_Name: InteractableRegistryTable
+  m_EditorClassIdentifier: 
+  enableLogs: 0
+  entries:
+  - id: Health
+    prefab: {fileID: 3544164633563633619, guid: aa956083035492349a93a0c2e50c613c,
+      type: 3}
+    resource: 0
+    displayName: "\u751F\u547D"
+    bulkCollectThreshold: 30
+  - id: RifleBullet
+    prefab: {fileID: 3544164633563633619, guid: 83c04daf2b4876b40a705ddf3ce7ad02,
+      type: 3}
+    resource: 1
+    displayName: "\u6B65\u67AA\u5F39\u836F"
+    bulkCollectThreshold: 30
+  - id: PistolBullet
+    prefab: {fileID: 3544164633563633619, guid: 5707186a9294cb041bc7bbcc4ea61a47,
+      type: 3}
+    resource: 2
+    displayName: "\u624B\u67AA\u5F39\u836F"
+    bulkCollectThreshold: 30
+  - id: GrenadeBullet
+    prefab: {fileID: 3544164633563633619, guid: 9cf89778d2c955940b83ceebdbe86d23,
+      type: 3}
+    resource: 3
+    displayName: "\u624B\u96F7"
+    bulkCollectThreshold: 30

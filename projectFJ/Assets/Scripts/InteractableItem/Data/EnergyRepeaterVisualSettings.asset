@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42be06ddea964d89984cd3a39ad3f25e, type: 3}
+  m_Name: EnergyRepeaterVisualSettings
+  m_EditorClassIdentifier: 
+  emptyBaseColor: {r: 0.01, g: 0.01, b: 0.012, a: 1}
+  emptyEmissionColor: {r: 0, g: 0, b: 0, a: 1}
+  emptyBlendDuration: 0.18
+  energyWorkingLowBaseColor: {r: 0, g: 0, b: 0, a: 1}
+  energyWorkingLowEmissionColor: {r: 0, g: 0, b: 0, a: 1}
+  energyWorkingHighBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  energyWorkingHighEmissionColor: {r: 3, g: 3, b: 3, a: 1}
+  energyWorkingHalfPulseDuration: 1
+  energyWaitingBaseColor: {r: 1, g: 1, b: 1, a: 1}
+  energyWaitingEmissionColor: {r: 1.5, g: 1.5, b: 1.5, a: 1}
+  energySettleBlendDuration: 0.1
+  temporaryWhiteBaseColor: {r: 1, g: 0.8493398, b: 0.6773585, a: 1}
+  temporaryBlackBaseColor: {r: 0, g: 0, b: 0, a: 1}
+  temporaryBaseColor: {r: 0.4716981, g: 0.22852974, b: 0.14862938, a: 1}
+  temporaryEmissionIntensity: 0.5
+  temporaryEntryBlendDuration: 0.08
+  temporaryEmptyBrightnessScale: 0
+  temporaryDecaySharpness: 3
+  temporaryBaseColorPeakProgress: 0.05
+  temporaryBaseColorMaxWeight: 0.6

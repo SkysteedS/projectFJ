@@ -1,0 +1,88 @@
+// 尸体侧 GPU 视锥剔除：扁平输入，不按姿态分桶。
+// Dying 和 Pool 都使用同一套包围球测试；Pool 的 poseId 只决定输出 root 写到哪个姿态区段。
+
+#pragma kernel CullDying
+#pragma kernel BuildDyingArgs
+#pragma kernel CullPool
+#pragma kernel BuildPoolArgs
+
+StructuredBuffer<float4>   _DyingSpheres;          // [candidate] xyz = 世界中心, w = 半径
+StructuredBuffer<uint>     _DyingCandidateSlots;   // [candidate] -> dying slot
+RWStructuredBuffer<uint>   _DyingVisibleSlots;     // [visible] -> dying slot
+RWStructuredBuffer<uint>   _DyingVisibleCount;     // [1]
+RWStructuredBuffer<uint>   _DyingArgs;             // [5]
+
+StructuredBuffer<float4>   _PoolSpheres;           // [pool] xyz = 世界中心, w = 半径
+StructuredBuffer<uint>     _PoolPoseIds;           // [pool] -> poseId
+StructuredBuffer<float4x4> _PoolRoots;             // [pool] -> HipsWorld
+RWStructuredBuffer<float4x4> _PoolVisibleRoots;    // [pose][visible] -> HipsWorld
+RWStructuredBuffer<uint>   _PoolVisibleCounts;     // [pose]
+RWStructuredBuffer<uint>   _PoolArgs;              // [pose * 5 + argsIndex]
+
+float4 _Frustum[6];
+float  _CullMargin;
+uint   _DyingCandidateCount;
+uint   _DyingCapacity;
+uint   _PoolCount;
+uint   _PoseCount;
+uint   _PoolCapacity;       // 每个姿态区段的容量
+
+bool OutsideFrustum(float3 center, float radius)
+{
+    [unroll]
+    for (uint i = 0u; i < 6u; i++)
+    {
+        if (dot(_Frustum[i].xyz, center) + _Frustum[i].w < -(radius + _CullMargin))
+            return true;
+    }
+    return false;
+}
+
+[numthreads(64, 1, 1)]
+void CullDying(uint3 id : SV_DispatchThreadID)
+{
+    uint candidate = id.x;
+    if (candidate >= _DyingCandidateCount) return;
+
+    float4 sphere = _DyingSpheres[candidate];
+    if (OutsideFrustum(sphere.xyz, sphere.w)) return;
+
+    uint slot;
+    InterlockedAdd(_DyingVisibleCount[0], 1u, slot);
+    if (slot < _DyingCapacity)
+        _DyingVisibleSlots[slot] = _DyingCandidateSlots[candidate];
+}
+
+[numthreads(1, 1, 1)]
+void BuildDyingArgs(uint3 id : SV_DispatchThreadID)
+{
+    _DyingArgs[1] = min(_DyingVisibleCount[0], _DyingCapacity);
+}
+
+[numthreads(64, 1, 1)]
+void CullPool(uint3 id : SV_DispatchThreadID)
+{
+    uint poolIndex = id.x;
+    if (poolIndex >= _PoolCount) return;
+
+    float4 sphere = _PoolSpheres[poolIndex];
+    if (OutsideFrustum(sphere.xyz, sphere.w)) return;
+
+    uint pose = min(_PoolPoseIds[poolIndex], _PoseCount - 1u);
+    uint local;
+    InterlockedAdd(_PoolVisibleCounts[pose], 1u, local);
+    if (local < _PoolCapacity)
+    {
+        uint visibleBase = pose * _PoolCapacity;
+        _PoolVisibleRoots[visibleBase + local] = _PoolRoots[poolIndex];
+    }
+}
+
+[numthreads(1, 1, 1)]
+void BuildPoolArgs(uint3 id : SV_DispatchThreadID)
+{
+    for (uint pose = 0u; pose < _PoseCount; pose++)
+    {
+        _PoolArgs[pose * 5u + 1u] = min(_PoolVisibleCounts[pose], _PoolCapacity);
+    }
+}

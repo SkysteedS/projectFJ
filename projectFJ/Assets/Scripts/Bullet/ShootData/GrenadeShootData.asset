@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2810e4b1a4c0b283f1d47560e72a39cb, type: 3}
+  m_Name: GrenadeShootData
+  m_EditorClassIdentifier: 
+  shootInterval: 1
+  magazineSize: 10
+  automatic: 0
+  attackRatio: 0.25
+  spreadRadiusStart: 0
+  spreadRadiusEnd: 0
+  spreadShotsToMax: 1
+  spreadRecoverTime: 1
+  recoilUpPerShot: 0
+  cameraRollPerShot: 0
+  shakeLocalOffsetPerShot: {x: 0, y: 0, z: 0}
+  shakeLocalEulerPerShot: {x: 0, y: 0, z: 0}

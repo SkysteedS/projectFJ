@@ -1,0 +1,209 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8843507902068272381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 505127086914237570}
+  - component: {fileID: 7853320604028142685}
+  - component: {fileID: 2150686715488106097}
+  m_Layer: 0
+  m_Name: HeightField
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &505127086914237570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843507902068272381}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.188562, y: 7.020057, z: 1.9550297}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7853320604028142685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843507902068272381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20e70c0d372c36041bf2998d18eb6f45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableLogs: 0
+  navData: {fileID: 11400000, guid: a7426f9ed0c151e4cbe0fbe1b84f6040, type: 2}
+  fallbackAssetPath: 
+  bodyTypes: {fileID: 11400000, guid: 3b8174ac640476e4e9dd521ffd9eccf9, type: 2}
+  resolveTolerance: 0.05
+  parallelThreshold: 256
+  showGizmo: 0
+  gizmoStep: 4
+  showVoidColumns: 0
+  showLayerLines: 0
+  logFlushPressure: 0
+--- !u!114 &2150686715488106097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843507902068272381}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64a2ef1472e8436faf9477cba4e2407a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableLogs: 0
+  heightfield: {fileID: 7853320604028142685}
+  targets:
+  - targetSource: {fileID: 0}
+    target: {fileID: 0}
+    targetId: 
+    targetKind: 0
+    bodyType: 0
+    targetSnapRadius: 0
+    transitionRule: 1
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - targetSource: {fileID: 0}
+    target: {fileID: 0}
+    targetId: 
+    targetKind: 0
+    bodyType: 0
+    targetSnapRadius: 0
+    transitionRule: 1
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - targetSource: {fileID: 0}
+    target: {fileID: 0}
+    targetId: 
+    targetKind: 0
+    bodyType: 0
+    targetSnapRadius: 0
+    transitionRule: 1
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - targetSource: {fileID: 0}
+    target: {fileID: 0}
+    targetId: 
+    targetKind: 0
+    bodyType: 0
+    targetSnapRadius: 0
+    transitionRule: 1
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - targetSource: {fileID: 0}
+    target: {fileID: 0}
+    targetId: 
+    targetKind: 0
+    bodyType: 0
+    targetSnapRadius: 0
+    transitionRule: 1
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  edgeBands:
+  - edgeBandId: MainPlatformEdge
+    bodyType: 0
+    transitionRule: 1
+    edgeFrom: {fileID: 0}
+    edgeTo: {fileID: 0}
+    edgeSampleStep: 0
+    edgeSnapRadius: 1
+    sourceFirstSearchRings: 8
+    sourceBandRingCount: 3
+    sourceDropThreshold: 0.5
+    connectedSearchRings: 8
+    limitSourceSearchDirection: 1
+    sourceSearchDirection: {x: -1, y: 0, z: 0}
+    sourceDirectionMode: 0
+    sourceSearchHalfAngleDegrees: 15
+    sourcePriorityMode: 1
+    sourceHeightWeight: 1
+    sourceRimDistanceWeight: 10
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - edgeBandId: MachineGunPlatform1Edge
+    bodyType: 0
+    transitionRule: 1
+    edgeFrom: {fileID: 0}
+    edgeTo: {fileID: 0}
+    edgeSampleStep: 0
+    edgeSnapRadius: 2
+    sourceFirstSearchRings: 8
+    sourceBandRingCount: 3
+    sourceDropThreshold: 0.5
+    connectedSearchRings: 8
+    limitSourceSearchDirection: 1
+    sourceSearchDirection: {x: -1, y: 0, z: 1}
+    sourceDirectionMode: 0
+    sourceSearchHalfAngleDegrees: 15
+    sourcePriorityMode: 1
+    sourceHeightWeight: 1
+    sourceRimDistanceWeight: 10
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  - edgeBandId: MachineGunPlatform2Edge
+    bodyType: 0
+    transitionRule: 1
+    edgeFrom: {fileID: 0}
+    edgeTo: {fileID: 0}
+    edgeSampleStep: 0
+    edgeSnapRadius: 2
+    sourceFirstSearchRings: 8
+    sourceBandRingCount: 3
+    sourceDropThreshold: 0.5
+    connectedSearchRings: 8
+    limitSourceSearchDirection: 1
+    sourceSearchDirection: {x: 1, y: 0, z: -1}
+    sourceDirectionMode: 0
+    sourceSearchHalfAngleDegrees: 15
+    sourcePriorityMode: 1
+    sourceHeightWeight: 1
+    sourceRimDistanceWeight: 10
+    useFallHops: 1
+    fallHopMaxDistance: 4
+    fallHopNeedsDrop: 1
+  publishIntervalSeconds: 0.5
+  flowFrameQuotaCapMs: 0.75
+  initialFlowFrameQuotaCapMs: 10
+  initialNodeQuota: 2048
+  initialFrontierNodeQuota: 256
+  maxFrontierNodeQuota: 4096
+  maxNodeQuotaPerFrame: 65536
+  minParallelItems: 256
+  maxLocalAffectedCellRatio: 0.5
+  maxTargetRelocationNodes: 8192
+  drawEdgeCellGizmos: 1
+  drawEdgeLabels: 1
+  edgeCellGizmoHeightOffset: 0.12
+  edgeCellGizmoSize: 0.28
+  logInitialization: 0
+  logTargetChanges: 0
+  logHeightUpdates: 0
+  logBuildLifecycle: 0
+  logPublish: 0
+  logBuildPressure: 0
+  logSlicePressure: 0
+  logBuildSliceDetails: 0

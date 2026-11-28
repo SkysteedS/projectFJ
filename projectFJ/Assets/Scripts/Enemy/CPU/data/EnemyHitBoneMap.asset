@@ -1,0 +1,235 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2af5553e08c8b843a470df502ad4076, type: 3}
+  m_Name: EnemyHitBoneMap
+  m_EditorClassIdentifier: 
+  entries:
+  - source: 0
+    tierA: 0
+    tierB: 8
+    damageMultiplier: 1
+  - source: 1
+    tierA: 1
+    tierB: 55
+    damageMultiplier: 1
+  - source: 2
+    tierA: 2
+    tierB: 55
+    damageMultiplier: 1
+  - source: 3
+    tierA: 3
+    tierB: 55
+    damageMultiplier: 0.8
+  - source: 4
+    tierA: 4
+    tierB: 55
+    damageMultiplier: 0.8
+  - source: 5
+    tierA: 3
+    tierB: 55
+    damageMultiplier: 0.8
+  - source: 6
+    tierA: 4
+    tierB: 55
+    damageMultiplier: 0.8
+  - source: 7
+    tierA: 7
+    tierB: 8
+    damageMultiplier: 1
+  - source: 8
+    tierA: 8
+    tierB: 8
+    damageMultiplier: 1
+  - source: 9
+    tierA: 8
+    tierB: 8
+    damageMultiplier: 1.5
+  - source: 10
+    tierA: 10
+    tierB: 10
+    damageMultiplier: 1.5
+  - source: 11
+    tierA: 8
+    tierB: 8
+    damageMultiplier: 1
+  - source: 12
+    tierA: 8
+    tierB: 8
+    damageMultiplier: 1
+  - source: 13
+    tierA: 13
+    tierB: 13
+    damageMultiplier: 1
+  - source: 14
+    tierA: 14
+    tierB: 14
+    damageMultiplier: 1
+  - source: 15
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 0.8
+  - source: 16
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 0.8
+  - source: 17
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 0.8
+  - source: 18
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 0.8
+  - source: 19
+    tierA: 3
+    tierB: 55
+    damageMultiplier: 1
+  - source: 20
+    tierA: 4
+    tierB: 55
+    damageMultiplier: 1
+  - source: 21
+    tierA: 10
+    tierB: 10
+    damageMultiplier: 1
+  - source: 22
+    tierA: 10
+    tierB: 10
+    damageMultiplier: 1
+  - source: 23
+    tierA: 10
+    tierB: 10
+    damageMultiplier: 1
+  - source: 24
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 25
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 26
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 27
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 28
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 29
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 30
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 31
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 32
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 33
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 34
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 35
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 36
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 37
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 38
+    tierA: 15
+    tierB: 13
+    damageMultiplier: 1
+  - source: 39
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 40
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 41
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 42
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 43
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 44
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 45
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 46
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 47
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 48
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 49
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 50
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 51
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 52
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 53
+    tierA: 16
+    tierB: 14
+    damageMultiplier: 1
+  - source: 54
+    tierA: 8
+    tierB: 8
+    damageMultiplier: 1

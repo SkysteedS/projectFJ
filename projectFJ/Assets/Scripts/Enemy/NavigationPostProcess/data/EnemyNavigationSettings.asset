@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea24aef8bc574326a53572ebeb35e665, type: 3}
+  m_Name: EnemyNavigationSettings
+  m_EditorClassIdentifier: 
+  maxSpeed: 2
+  acceleration: 8
+  deceleration: 12
+  velocityDirectionAcceleration: 10
+  turnSpeedDegreesPerSecond: 360
+  positionSnapRadius: 1.5
+  velocityEpsilon: 0.01
+  verticalAcceleration: 15
+  maxVerticalSpeed: 3
+  fallTerminalSpeed: 8
+  flowRootHeightOffset: -0.1
+  flowVerticalResponseGain: 4
+  flowVerticalHeightEpsilon: 0.02
+  flowGroundSearchHeight: 0.5
+  trackingEnterDistance: 4
+  trackingExitDistance: 6
+  trackingStopDistance: 0.75
+  trackingMaxHeightDifference: 1.5
+  trackingSightHeight: 1
+  trackingSightClearance: 0.15
+  trackingObstacleLayers:
+    serializedVersion: 2
+    m_Bits: 65215
+  trackingSightRefreshSeconds: 0.1
+  trackingGroundProbeDistance: 0.75
+  trackingGroundSearchHeight: 1.5
+  trackingMaxGroundSlopeDegrees: 55
+  trackingFacingBlendInSeconds: 0.15
+  trackingFacingBlendOutSeconds: 0.25
+  trackingGroundingResponseGain: 4
+  trackingGroundingHeightEpsilon: 0.02
+  funnelLookaheadCells: 4
+  funnelRefreshIntervalSeconds: 0.5
+  funnelResultValiditySeconds: 0.5
+  funnelSourceSafetyCells: 8
+  funnelMinLookaheadDistance: 1
+  funnelLookaheadSeconds: 0.35
+  funnelMaxLookaheadDistance: 4
+  funnelMaxCorrectionDegrees: 60
+  funnelDirectionTurnRateDegreesPerSecond: 120
+  logSummaryIntervalSeconds: 1
+  logUnitIntervalSeconds: 0.5
+  reportSourceStall: 1
+  avoidancePreferSourceWaiting: 1
+  sourceExitAvoidanceRampSeconds: 1
+  sourceStallSeconds: 0.25
+  sourceStallDisplacement: 0.15
+  avoidanceNeighborRadius: 3
+  avoidanceSolveIntervalSeconds: 0.12
+  maxAvoidanceSolvesPerFrame: 96
+  avoidanceResultValiditySeconds: 0.2
+  maxAvoidanceNeighbors: 8
+  avoidanceRadiusPadding: 0.1
+  avoidanceTimeHorizonSeconds: 0.35
+  avoidanceVerticalPadding: 0.1
+  avoidanceBoundaryMargin: 0.05
+  avoidanceFallHopMinimumSpeed: 1
+  avoidanceBoundaryHorizonSeconds: 0.35
+  avoidanceMinimumSpeed: 0.05
+  avoidanceMinimumSolvedSpeed: 0.2
+  avoidanceBackwardTolerance: 0.1
+  avoidanceOffsetDirectionThreshold: 0.5
+  avoidanceBoundaryHoldForwardRatio: 0.35
+  avoidancePriorityMinimumShare: 0.08
+  avoidancePriorityDistanceEpsilon: 0.05
+  avoidanceBlockedRecoverySeconds: 0.2
+  avoidanceRecoveryHoldSeconds: 1
+  avoidanceStrengthDecaySeconds: 1
+  avoidanceStrengthRestoreSeconds: 1
+  avoidanceSameDirectionSpeedMultiplier: 1.3

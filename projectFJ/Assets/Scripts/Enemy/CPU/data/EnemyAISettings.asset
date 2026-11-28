@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f73186b27d74d74b9bb280cbba9c5cc, type: 3}
+  m_Name: EnemyAISettings
+  m_EditorClassIdentifier: 
+  positionSnapRadius: 3
+  decisionIntervalSeconds: 0.5
+  crowdRefreshIntervalSeconds: 0.5
+  targetDensityRadius: 4
+  pathCostNormalizationReference: 100
+  targetWeights:
+  - targetIndex: 0
+    targetId: Player
+    baselineWeight: 0.5
+  - targetIndex: 1
+    targetId: MachineGun1
+    baselineWeight: 0.5
+  - targetIndex: 2
+    targetId: MachineGun2
+    baselineWeight: 0.5
+  - targetIndex: 3
+    targetId: MachineGun3
+    baselineWeight: 0.5
+  - targetIndex: 4
+    targetId: MachineGun4
+    baselineWeight: 0.5
+  defaultTargetBaselineWeight: 0.5
+  targetBaselineWeight: 1
+  targetHealthWeight: 0.2
+  targetPathCostWeight: 0.35
+  targetGlobalDemandWeight: 0.15
+  targetDensityWeight: 0.15
+  targetStickinessWeight: 0.4
+  targetSelectionTemperature: 0.03
+  pathModeWeight: 1
+  directBaseWeight: 0.6
+  edgeBaseWeight: 0.4
+  pathCostWeight: 0.6
+  pathDemandWeight: 0.2
+  pathStickinessWeight: 0.4
+  sourcePathStickinessValue: 0.2
+  pathSelectionJitter: 0.02
+  pathSelectionTemperature: 0.08
+  pathDistributionMinScore: 0.3
+  pathMinimumHoldSeconds: 0.75
+  pathSwitchScoreMargin: 0.02
+  targetEdgeInteractionWeight: 1
+  directTargetEdgeInteractionValue: 0.5
+  targetEdgeInteractionReferenceDistance: 15

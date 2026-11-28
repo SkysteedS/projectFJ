@@ -1,0 +1,35 @@
+// 尸体档 B 起点：死亡记录 → GPU 当前世界姿态 → Hips-local 99 骨。
+// 每条状态对应一个 Dying slot；_OutputSlots 把紧凑输入映射到尸体数组槽位。
+//
+// 输入状态布局与姿态重建由 ../GPU/EnemyPoseSampling.hlsl 统一：每条 4 个 float4。
+// 输出：
+//   _FinalWorld[record, bone] = 当前最终世界姿态（含受击混合）
+//   _HipsWorld[slot]          = 其中 Hips 的世界矩阵
+//   _StartLocal[slot,bone]    = inverse(_HipsWorld) * _FinalWorld
+
+#pragma kernel PrepareStart
+
+StructuredBuffer<uint>     _OutputSlots;
+RWStructuredBuffer<float4x4> _HipsWorld;
+RWStructuredBuffer<float4x4> _StartLocal;
+int   _HipsBoneIndex;
+
+#include "../GPU/EnemyPoseSampling.hlsl"
+
+[numthreads(64, 1, 1)]
+void PrepareStart(uint3 id : SV_DispatchThreadID)
+{
+    uint sourceIndex = id.x;
+    if (sourceIndex >= _StateCount || _HipsBoneIndex < 0 ||
+        (uint)_HipsBoneIndex >= _BoneCount) return;
+    uint slot = _OutputSlots[sourceIndex];
+    uint base = slot * _BoneCount;
+    BuildFinalWorldPose(sourceIndex, base);
+
+    float4x4 hipsWorld = _FinalWorld[base + (uint)_HipsBoneIndex];
+    float4x4 invHips = InverseRigid(hipsWorld);
+    _HipsWorld[slot] = hipsWorld;
+
+    for (uint bone = 0; bone < _BoneCount; bone++)
+        _StartLocal[base + bone] = mul(invHips, _FinalWorld[base + bone]);
+}

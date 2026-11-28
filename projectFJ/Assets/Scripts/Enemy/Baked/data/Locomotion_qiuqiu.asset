@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 684db2aa75275c6408266607e79f394c, type: 3}
+  m_Name: Locomotion_qiuqiu
+  m_EditorClassIdentifier: 
+  sourcePrefab: qiuqiu
+  sourceController: Monster
+  stateName: Locomotion
+  stateTag: Locomotion
+  blendParameter: velocity
+  boneCount: 99
+  fps: 120
+  trackCount: 32
+  totalElements: 563904
+  velocities:
+  - 0
+  - 0.06451613
+  - 0.12903225
+  - 0.19354838
+  - 0.2580645
+  - 0.32258064
+  - 0.38709676
+  - 0.4516129
+  - 0.516129
+  - 0.58064514
+  - 0.6451613
+  - 0.7096774
+  - 0.7741935
+  - 0.83870965
+  - 0.9032258
+  - 0.9677419
+  - 1.032258
+  - 1.0967742
+  - 1.1612903
+  - 1.2258065
+  - 1.2903225
+  - 1.3548387
+  - 1.4193548
+  - 1.483871
+  - 1.548387
+  - 1.6129032
+  - 1.6774193
+  - 1.7419355
+  - 1.8064516
+  - 1.8709677
+  - 1.9354838
+  - 2
+  trackFrameCount: 04010000ff000000f9000000f4000000ef000000ea000000e4000000df000000da000000d4000000cf000000ca000000c5000000bf000000ba000000b5000000af000000aa000000a50000009f0000009a00000095000000900000008a00000085000000800000007a00000075000000700000006b0000006500000060000000
+  trackOffset: 000000000401000003020000fc020000f0030000df040000c9050000ad0600008c070000660800003a090000090a0000d30a0000980b0000570c0000110d0000c60d0000750e00001f0f0000c40f000063100000fd1000009211000022120000ac12000031130000b11300002b140000a0140000101500007b150000e0150000
+  trackPeriodErrorMm:
+  - 0.0015588637
+  - 0.41114822
+  - 0.6210279
+  - 0.23606552
+  - 0.3678799
+  - 1.2792751
+  - 0.86755025
+  - 0.13688235
+  - 1.4987147
+  - 2.0442438
+  - 0.57857955
+  - 1.295942
+  - 3.5836484
+  - 1.8325866
+  - 0.5773512
+  - 3.4472208
+  - 3.7337074
+  - 0.7372579
+  - 2.7721708
+  - 6.3662877
+  - 2.7379892
+  - 1.4609569
+  - 5.917594
+  - 5.320558
+  - 0.6835415
+  - 4.9217663
+  - 9.292151
+  - 3.06087
+  - 2.662983
+  - 9.348817
+  - 7.0446906
+  - 0.0076612257
+  trackPeriodErrorDeg:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0.22381167
+  - 0
+  - 0
+  - 0.27411222
+  - 0.37949127
+  - 0
+  - 0.24389312
+  - 0.6806975
+  - 0.3560823
+  - 0
+  - 0.6795467
+  - 0.74755394
+  - 0
+  - 0.5706105
+  - 1.3341061
+  - 0.5801327
+  - 0.31898078
+  - 1.3699977
+  - 1.2404708
+  - 0
+  - 1.167666
+  - 2.218481
+  - 0.8586559
+  - 0.74755394
+  - 2.6375718
+  - 1.9873381
+  - 0
+  periodMaxPosErrorMm: 9.348817
+  periodMaxAngleErrorDeg: 2.6375718
+  boneNames:
+  - Hips
+  - Spine
+  - Chest
+  - Neck
+  - Head
+  - Bip_HeadNub
+  - Maoqiu_03
+  - Maoqiu_05
+  - Maoqiu_07
+  - Maoqiu_08
+  - Maoqiu_10
+  - Maoqiu_01
+  - ErduoR_01
+  - ErduoR_02
+  - ErduoL_01
+  - ErduoL_02
+  - Maoqiu_02
+  - Right shoulder
+  - Right arm
+  - zArmTwist_R
+  - Right elbow
+  - zHandTwist_R
+  - Right wrist
+  - Thumb0_R
+  - Thumb1_R
+  - Thumb2_R
+  - LittleFinger1_R
+  - LittleFinger2_R
+  - LittleFinger3_R
+  - RingFinger1_R
+  - RingFinger2_R
+  - RingFinger3_R
+  - MiddleFinger1_R
+  - MiddleFinger2_R
+  - MiddleFinger3_R
+  - IndexFinger1_R
+  - IndexFinger2_R
+  - IndexFinger3_R
+  - Left shoulder
+  - Left arm
+  - zArmTwist_L
+  - Left elbow
+  - zHandTwist_L
+  - Left wrist
+  - Thumb0_L
+  - Thumb1_L
+  - Thumb2_L
+  - LittleFinger1_L
+  - LittleFinger2_L
+  - LittleFinger3_L
+  - RingFinger1_L
+  - RingFinger2_L
+  - RingFinger3_L
+  - MiddleFinger1_L
+  - MiddleFinger2_L
+  - MiddleFinger3_L
+  - IndexFinger1_L
+  - IndexFinger2_L
+  - IndexFinger3_L
+  - Right leg
+  - Right knee
+  - Right ankle
+  - Right toe
+  - Left leg
+  - Left knee
+  - Left ankle
+  - Left toe
+  - "\u88D9_0_0"
+  - "\u88D9_1_0"
+  - "\u88D9_2_0"
+  - "\u88D9_3_0"
+  - "\u88D9_5_0"
+  - "\u88D9_0_1"
+  - "\u88D9_1_1"
+  - "\u88D9_2_1"
+  - "\u88D9_3_1"
+  - "\u88D9_4_1"
+  - "\u88D9_5_1"
+  - "\u88D9_0_2"
+  - "\u88D9_1_2"
+  - "\u88D9_2_2"
+  - "\u88D9_4_2"
+  - "\u88D9_5_2"
+  - "\u88D9_0_3"
+  - "\u88D9_1_3"
+  - "\u88D9_2_3"
+  - "\u88D9_4_3"
+  - "\u88D9_5_3"
+  - "\u88D9_0_4"
+  - "\u88D9_1_4"
+  - "\u88D9_2_4"
+  - "\u88D9_3_4"
+  - "\u88D9_4_4"
+  - "\u88D9_5_4"
+  - "\u88D9_0_5"
+  - "\u88D9_1_5"
+  - "\u88D9_2_5"
+  - "\u88D9_3_5"
+  - "\u88D9_5_5"
+  dataFile: {fileID: 4900000, guid: cd7314b2f54b4a6479d78cd47ecac80f, type: 3}

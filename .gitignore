@@ -1,0 +1,93 @@
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Unity generated directories ----------
+projectFJ/Library/
+projectFJ/Temp/
+projectFJ/Obj/
+projectFJ/Build/
+projectFJ/Builds/
+projectFJ/Logs/
+projectFJ/UserSettings/
+projectFJ/MemoryCaptures/
+projectFJ/Recordings/
+projectFJ/sysinfo.txt
+  # 性能基准测试的原始输出（CSV/PNG），是测量数据不是资产
+  # （2026-10-14 起新结果写进 projectFJ/Temp/BenchmarkResults/；这一行留给历史遗留的旧目录）
+projectFJ/BenchmarkResults/
+
+# ---------- IDE / compiler generated files ----------
+projectFJ/**/*.csproj
+projectFJ/**/*.csproj.meta
+projectFJ/**/*.sln
+projectFJ/**/*.sln.meta
+projectFJ/**/*.suo
+projectFJ/**/*.user
+projectFJ/**/*.userprefs
+projectFJ/**/*.pidb
+projectFJ/**/*.booproj
+projectFJ/**/*.svd
+projectFJ/**/*.pdb
+projectFJ/**/*.mdb
+projectFJ/**/*.opendb
+projectFJ/**/*.VC.db
+projectFJ/**/*.VC.VC.opendb
+
+# ---------- IDE directories ----------
+.vs/
+.idea/
+**/.vscode/
+
+# ---------- Personal progress notes (not tracked / not shared) ----------
+progress-abstract/*
+!progress-abstract/README.md
+
+# ---------- Personal application materials (not tracked / not shared) ----------
+/笔试内容/
+/面试准备/
+/黄天骏-*.pdf
+
+# ---------- Repository workspace materials (keep only the runnable Unity project) ----------
+/AGENTS.md
+/README.md
+/game-design.md
+/project-schedule.md
+/git-hooks/
+/output/
+/progress-abstract/
+/Tools/
+/TechicalDesignerDEMO/
+/.agents/
+/.codex/
+
+# ---------- Python 缓存 ----------
+__pycache__/
+*.pyc
+
+# ---------- 仓库级临时检查信息（编译校验 / 一次性报告 / 诊断产物；见 AGENTS.md）----------
+# 注意：Unity 工程自己的 Temp 是 projectFJ/Temp/（上面已单独 ignore）；
+# 这里是仓库根下的通用 Temp，放"不进库的临时日志 / 检查产物"。
+Temp/
+
+# ---------- unity-anim-edit skill: transient measurement artifacts ----------
+# 逐帧采集产物（CSV/mask 报告/快照）是测量数据不是资产，默认不入库；
+# 需要用 git 留档时用 `git add -f`。
+anim-traces/
+.agents/skills/*/scripts/__pycache__/
+.agents/skills/*/scripts/_selftest_tmp/
+
+# ---------- 本地可再生成的烘焙 / 光照产物 ----------
+# 只忽略数据本体，不忽略 .meta：保留 GUID，重新生成后场景/Prefab 引用不会断。
+# 生成步骤、参数和恢复顺序见根目录 README.md。
+/projectFJ/Assets/Scenes/*/LightingData.asset
+/projectFJ/Assets/Scenes/*/Lightmap-*.exr
+/projectFJ/Assets/Scenes/*/ReflectionProbe-*.exr
+/projectFJ/Assets/Scenes/*/SceneNavData.asset
+/projectFJ/Assets/Scripts/Enemy/Baked/*.bytes
+/projectFJ/Assets/Scripts/Enemy/Baked/**/*.bytes
+/projectFJ/Assets/Scripts/Enemy/Corpse/**/*.bytes
+
+# SafeNet 授权组件运行时日志，不属于项目资产。
+/SafeNet Sentinel/

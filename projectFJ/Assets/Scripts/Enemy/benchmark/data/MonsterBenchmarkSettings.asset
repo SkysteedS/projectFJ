@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 827097b9636ac0b4398c15a3f4003067, type: 3}
+  m_Name: MonsterBenchmarkSettings
+  m_EditorClassIdentifier: 
+  monsterPrefab: {fileID: 3555264424119578823, guid: 9852d977c0f29eb4ebc0e72d69f8d9a8,
+    type: 3}
+  fallbackController: {fileID: 9100000, guid: ce9203e90c5f94d44bc17a6ec9549c99, type: 2}
+  unitCounts: 010000000a000000190000003200000064000000c80000005e010000f4010000
+  warmupSeconds: 2
+  sampleSeconds: 5
+  fitToCameraView: 1
+  spawnRadius: 40
+  unitSpacing: 1.5
+  navigationSpawnSnapRadius: 3
+  randomizeFacing: 1
+  driveLocomotion: 1
+  velocityParameter: velocity
+  velocityRange: {x: 0, y: 2}
+  hitsPerSecond: 0
+  maxRagdollUnits: 0
+  hitImpulse: 15
+  hitBones: 0a000000080000000e0000000d00000000000000
+  forceUncappedFramerate: 1
+  outputFolderName: Temp/BenchmarkResults
+  onlyGpuPath: 1
+  runNavigationCpuTest: 1
+  navigationUnitCount: 500
+  navigationWarmupSeconds: 3
+  navigationSampleSeconds: 10
+  runManagerGpuTest: 1
+  managerGpuCounts: f4010000
+  compareWithFloor: 1
+  managerGpuWarmupSeconds: 2
+  managerGpuSampleSeconds: 5
+  runCorpseOnlyScenario: 1
+  corpseOnlyCount: 500
+  runMixedCorpseScenario: 1
+  mixedUnitCount: 500
+  mixedCorpseCount: 500
+  pixelChecks: 1
+  pixelDiagFrames: 3
