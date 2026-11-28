@@ -254,10 +254,8 @@ CPU 一个字节都不回读。
 > 实测 500 个单位、1512 次 draw call 的提交成本是 5.75 ms，约 **3.84 µs/次**。
 > 合并成 1 次 Indirect 提交后，这部分降到 0.1 ms 量级。
 >
-> **第三层：可扩展性**
-> Indirect 的 args buffer 可以被 compute shader 写 —— 将来规模再涨，
-> 剔除和 LOD 可以从 CPU 搬到 GPU，**绘制决策权完全交给 GPU（GPU-driven rendering）**，
-> 而渲染架构不用改。它和 `RenderMeshInstanced` 的根本区别不是快慢，
+> **第三层：数据控制权**
+> Indirect 的 args buffer 可以被 compute shader 写，剔除与绘制参数可以由 GPU 生成。它和 `RenderMeshInstanced` 的根本区别不是快慢，
 > 而是"**绘制参数与每实例数据的控制权在谁手里**"。
 
 ---

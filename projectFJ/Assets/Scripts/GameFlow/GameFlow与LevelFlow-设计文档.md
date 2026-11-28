@@ -450,9 +450,9 @@ SceneManager.LoadSceneAsync("Level02", LoadSceneMode.Single);
 
 `LoadSceneMode.Single` 会卸载当前 Scene 集；`LoadSceneMode.Additive` 会把新 Scene 叠加在现有 Scene 上。
 
-### 6.3 当前跨关限制
+### 6.3 当前跨关行为
 
-当前代码有三个限制：
+当前代码采用以下跨关行为：
 
 1. `GameFlowController` 通过 `RuntimeInitializeOnLoadMethod(AfterSceneLoad)` 中的
    `EnsureInGameScene()` 自动创建。这是应用启动期钩子，不是每次 `LoadScene` 都会重新执行的
@@ -464,54 +464,7 @@ SceneManager.LoadSceneAsync("Level02", LoadSceneMode.Single);
 `LoadSceneMode.Single` 加载下一关。因此下一关
 不能假定旧 GameFlow 会自动续接，目标 Scene 必须自带完整流程结构；当前不使用跨 Scene 运行数据。
 
-### 6.4 后续可选结构
-
-#### 方案 A：每个关卡 Scene 都自带 GameFlowController
-
-```text
-Level01.unity → GameFlowController + LevelFlowController
-Level02.unity → GameFlowController + LevelFlowController
-```
-
-优点：
-
-- 改动小；
-- 每关生命周期独立；
-- 不担心旧引用失效。
-
-缺点：
-
-- 公共 UI、启动检查和配置需要复制；
-- 跨关数据必须放进独立持久对象或存档层。
-
-#### 方案 B：持久 Bootstrap + Additive 关卡 Scene
-
-```text
-Bootstrap Scene
-├─ GameFlowController（持久）
-└─ 全局服务
-
-Level01 / Level02 Scene
-└─ 关卡内容 + LevelFlowController
-```
-
-优点：
-
-- 会话级 UI 与服务只存在一份；
-- 适合后续多关连续游玩。
-
-缺点：
-
-- `GameFlowController` 必须在每次加载关卡后重新解析场景引用；
-- 需要处理 Additive Scene 加载、卸载和 `LevelFlowController` 重新绑定；
-- 首版改动更大。
-
-当前采用方案 A 的基础版本：胜利页加载下一关 Scene，每个关卡 Scene 自行搭建完整结构。
-方案 B 的持久 Bootstrap 和跨关数据仍未实现。
-
----
-
-## 7. 当前状态与待办
+## 7. 当前实现状态
 
 | 项目 | 状态 |
 |---|---|
@@ -524,6 +477,4 @@ Level01 / Level02 Scene
 | 固定 ID → 单个 UnityEvent | 已实现 |
 | 下一关按钮与 Single Scene 加载 | 已实现 |
 | 下一关 Scene 自带完整流程 | 由关卡 Scene 装配负责 |
-| 跨 Scene 流程续接 | 未实现，当前不使用 |
-| 跨关持久数据 | 未实现 |
 

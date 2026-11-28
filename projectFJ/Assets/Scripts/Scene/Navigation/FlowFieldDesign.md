@@ -6,7 +6,7 @@
 > 全量重建兜底、源格两种选路策略与验收口径。
 > 当前默认预算为 `0.75ms`，动态目标提交半径为 2 格圈。移动目标接受分片 Full 的约
 > 0.5～0.6 秒追踪滞后，不再把精确局部换根作为当前交付目标。
-> 后续工作转入怪物 AI 消费、避障、视觉追踪、贴地与末段转向，不在本文继续扩展。
+> 怪物 AI 消费、避障、视觉追踪、贴地与末段转向由怪物侧文档维护。
 >
 > 相关：
 > - 高度场与图语义：[SceneLayeredHeightfieldDesign.md](../Heightfield/SceneLayeredHeightfieldDesign.md)
@@ -162,7 +162,7 @@ EdgeIngressKey = (EdgeBandId, BodyType)
 
 | 场 | 根集合 | 对外语义 |
 | --- | --- | --- |
-| `flowDirect(T,B)` | `{T}` | 当前格能否直达目标 T，下一步去哪 |
+| `flowDirect(T,B)` | `{T}` | 当前格能否直达目标 T，后继格去哪 |
 | `flowEdgeIngress(E,B)` | 当前活动的全部固定源格 | 当前格怎样到最近的源格 |
 
 约束：
@@ -177,7 +177,7 @@ EdgeIngressKey = (EdgeBandId, BodyType)
   引起的源格高度、可移动性和源格优先级变化。
 - Source 主场在最近源格终止；到达源格后由交接层继续寻找高优先级终止源格和本边缘带；
 - 边缘带格和边缘衔接格不属于 Source 主场根；到边缘后由 Direct 场接管。
-- AI 负责选择 `(目标, 边缘带)` 组合；流场只提供候选与下一步。
+- AI 负责选择 `(目标, 边缘带)` 组合；流场只提供候选与后继格。
 
 所有场共享同一 `HeightfieldGeometry`、`AdjacencyMask / MoveBits` 快照版本、
 `TopologyChangeSet`、调度预算与转移内核。场数量为
@@ -494,7 +494,7 @@ T + interval            封存一批 PendingChanges，并为每个字段冻结 B
 - 调度器在其中一片完成后再判断是否追加下一片；
 - 单片可能少量超出预算，但一旦实测已达到预算，或“已耗时 + 上一片耗时”预计会超出，
   本帧停止追加；
-- 未完成场保持 `Pending`，跨帧继续，不会为了追赶而单帧做完整场构建。
+- 构建中的场保持 `Pending`，跨帧继续，不会为了追赶而单帧做完整场构建。
 - 启动追赶阶段允许使用更高的 `initialFlowFrameQuotaCapMs` 缩短加载页停留时间；该预算只在
   所有 Direct / Source 场完成首轮发布并追到当前 `HeightRevision` 前生效。
 
@@ -858,7 +858,7 @@ SourceCell = newGoal
 
 ```text
 先用 AppliedTargetCell 对高度图变化做局部追赶
-    → 若高度追赶尚未完成，保持 DesiredTargetCell 等待
+    → 高度追赶期间保持 DesiredTargetCell 等待
     → 高度图追平后，用当前图执行目标换根
     → 任一阶段失败或工作量超预算，整张直达场转分片全量
 ```
@@ -1294,15 +1294,11 @@ Source 主场推进。若没有任何合法直接出边，交接才停止。
 - `Temp/flow_local_boundary_check.py` 验证精确边界集合，并保留“只扫失效根会漏边”的反例；
 - 多轮 GameScene 压力测试检查 Local / Full 发布、高度版本追赶和目标版本追赶。
 
-原先用于 GameScene 逐格路径观测的临时测试工具已移除；后续若修改 Local 或目标换根算法，
-应重新建立同图全量对拍工具，而不是直接沿用历史结论。
-
-后续若修改 Local 或目标换根算法，应重新启用同图全量对拍，比较每格可达性、
-`RouteCost`、`NextCell` 合法性、Source 终止条件以及依赖森林一致性。
+原先用于 GameScene 逐格路径观测的临时测试工具已移除；现有验证结论来自保留的全量对拍与发布包压力测试。
 
 ---
 
-## 10. 计划文件
+## 10. 当前文件布局
 
 ```text
 Assets/Scripts/Scene/Navigation/
@@ -1326,7 +1322,7 @@ Assets/Scripts/Scene/Navigation/
 
 ---
 
-## 11. 实施顺序（已完成）
+## 11. 当前实现链路
 
 1. 抽出统一 Burst 转移内核与独立全量构建，并与临时测试工具对拍路径。
 2. 建立 `(目标, 体型)` 场键、静止/动态目标输入、双缓冲、直达可达性与源格两种种子模式。
@@ -1376,8 +1372,8 @@ Assets/Scripts/Scene/Navigation/
 | AI 目标与任务选择 | 选择目标、体型、直达/造坡任务；流场只提供单目标场结果 |
 | 尸体投放策略 | 决定谁造坡、投哪里、何时停止；流场只监听最终 `ApplyDeltaY` |
 
-动态目标的 provider 提交策略见 §3.1.1；当前已正式采用“半径 2 锚点提交 + 大场分片 Full”。
-精确局部换根实现保留，但不作为当前默认策略，详见 §6.8。后续视觉追踪、转向和避障直接
+动态目标的 provider 提交策略见 §3.1.1；当前正式采用“半径 2 锚点提交 + 大场分片 Full”。
+精确局部换根实现保留，但不作为当前默认策略，详见 §6.8。视觉追踪、转向和避障直接
 围绕已发布的 Direct/Source `NextCell` 工作。边缘带、源格集合和“走直达还是走源格”均已定稿。
 
 ---

@@ -68,7 +68,7 @@ Scene/
 * `SceneNavData.asset` 是场景实例产物，按场景放在 `Assets/Scenes/<场景名>/`，不放进本目录。
   高度场烘焙窗口会自动绑定当前活动场景的同名目录资产，不会回落到其它场景。
 * `HeightfieldBodyTypesSO` 同时被高度场、怪物侧、尸体侧和空间哈希引用，因此放在 `Shared/Data/`。
-* `SpatialHash/` 是避障与命中查询共用的动态单位空间服务，不塞进 `Heightfield/` 或未来的 `Navigation/`；首版代码与文档均已落地。
+* `SpatialHash/` 是避障与命中查询共用的动态单位空间服务，不塞进 `Heightfield/` 或 `Navigation/`；代码与文档均已落地。
 * `Navigation/` 负责消费高度场的邻接表与位图，维护每个 `(目标, 体型)` 的一对直达/源格流场；更新调度以
   `FlowFieldDesign.md` 为准，不允许把一次全量建场压进单帧。
 * 当前不引入 `asmdef`；文件移动保持 `.meta` 与 GUID 不变，避免破坏场景 / Prefab / 资产引用。

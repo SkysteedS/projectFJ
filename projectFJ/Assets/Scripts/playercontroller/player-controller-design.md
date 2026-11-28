@@ -1,6 +1,6 @@
 # 角色控制器架构设计文档（PlayerControllerScript）
 
-> **结项状态（2026-10-31）：当前交付范围已完成。** 其余未实现项按
+> **结项状态（2026-10-31）：当前交付范围已完成。** 范围外扩展按
 > [设计文档结项审计](../设计文档结项审计-2026-10-31.md)标为不做。
 >
 > 面向 `Assets/Scripts/playercontroller/` 的正式设计。本文档只描述**当前生效**的架构与结构；
@@ -101,8 +101,7 @@
 > 再由持有该目标的管理器校验（是否仍在 `Waiting`）并转发给元素，然后打一条 DEBUG。
 > **目标必须与 UI 同源**：否则会出现"看着面前的东西、却交互到别的上去"。
 > 读副本而不是 `GetSignal`：状态机的信号裁决在状态 Tick 之前会统一消费 `frameSignals`（与开火输入同一口径）。
-> **当前没有"正在交互"状态**——按键只发一次请求，不产生玩家动作、不占状态；瞄准态 / 滞空态暂不处理。
-> 将来接交互走廊时，这里改成"提议进入交互状态"。
+> **当前没有"正在交互"状态**——按键只发一次请求，不产生玩家动作、不占状态；瞄准态 / 滞空态不处理。
 | QuitClimb | Button | Press(QuitClimb) |
 
 > 无独立 Climb 输入；inputactions 无需新增 action。
@@ -346,7 +345,7 @@ PlayerStateBase（契约 + 跨族纯工具）
 - `PlayerStateBase`：契约（Enter/Exit/Tick/OnAnimatorMove）+ `WriteNonAimSpeedParams`；
   相机轴/移动方向换算归地面族。
 - `GroundStateBase`：CameraForward/Right、CameraSpaceMoveDir、MoveDirection（自上层回收，
-  供地面族 Normal 与 Aiming 及未来 Pull/Push 复用）、`NextGroundVertical`、
+  供地面族 Normal 与 Aiming 复用）、`NextGroundVertical`、
   `TryRequestAirborneExit`（离地越界守卫 + 提议，与机器请求边条件同源）、地面 `OnAnimatorMove`
   （根运动水平 + 手写垂直）；不写 Enter/Tick 模板（两分支阶段顺序不同）。
 - `NormalGroundStateBase`：落地过渡与切枪速度插值字段、Enter 公共三段、Tick 骨架、
@@ -496,7 +495,7 @@ States/
 | 回归验证 | [已完成]：完整游玩与性能验收通过 |
 
 > **缩减版范围（2026-10-23）**：玩家受击入口与基础视觉反馈 [已实现]（怪物 A 档近战可结算伤害、镜头上抬、中心方向弧）；玩家死亡后的流程由 `GameFlowController` 统一结束游戏；
-> 玩家翻滚 / 闪避和推/拉已移出本轮交付范围，不再计入完成度或待办。
+> 玩家翻滚 / 闪避和推/拉已移出本轮交付范围，不计入当前完成度。
 
 ### 8.1 玩家敌方目标与受击反馈
 
